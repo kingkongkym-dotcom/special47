@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just For My Girl 💜</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #080511;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+.hidden {
+    display: none !important;
+}
+
+.page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: min(90%, 850px);
+    margin: auto;
+    position: relative;
+    z-index: 10;
+}
+
+.glass {
+    background: rgba(35, 15, 60, 0.45);
+    border: 1px solid rgba(220, 190, 255, 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(150, 70, 255, 0.08);
+}
+
+.primary-btn {
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 16px 34px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b2cff,
+            #a855f7,
+            #c084fc
+        );
+
+    box-shadow:
+        0 10px 35px rgba(139, 92, 246, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 15px 45px rgba(168, 85, 247, 0.55);
+}
+
+.secondary-btn {
+    border: 1px solid rgba(216, 180, 254, 0.3);
+    cursor: pointer;
+    color: #f1e8ff;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+
+    background: rgba(126, 34, 206, 0.15);
+
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: rgba(168, 85, 247, 0.25);
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   ANIMATED PURPLE BACKGROUND
+========================================================= */
+
+.purple-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: orbFloat 12s infinite alternate ease-in-out;
+}
+
+.orb.one {
+    width: 350px;
+    height: 350px;
+    background: #7e22ce;
+    top: -100px;
+    left: -100px;
+}
+
+.orb.two {
+    width: 300px;
+    height: 300px;
+    background: #9333ea;
+    bottom: -80px;
+    right: -50px;
+    animation-delay: 3s;
+}
+
+.orb.three {
+    width: 220px;
+    height: 220px;
+    background: #c084fc;
+    top: 45%;
+    left: 50%;
+    animation-delay: 5s;
+}
+
+@keyframes orbFloat {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(60px, -40px) scale(1.2);
+    }
+}
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, white 1px, transparent 1px),
+        radial-gradient(circle, #d8b4fe 1px, transparent 1px);
+
+    background-size:
+        100px 100px,
+        150px 150px;
+
+    opacity: 0.35;
+
+    animation: starsMove 25s linear infinite;
+}
+
+@keyframes starsMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+.floating-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    font-size: 25px;
+    opacity: 0;
+
+    animation:
+        floatHeart 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 18%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 32%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 47%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 63%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 78%;
+    animation-delay: 8s;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 90%;
+    animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   PAGE 1 — WELCOME
+========================================================= */
+
+#homePage {
+    background:
+        radial-gradient(
+            circle at center,
+            #24103f,
+            #0c0616 65%
+        );
+}
+
+.home-content {
+    text-align: center;
+    padding: 30px;
+    animation: fadeUp 1.5s ease;
+}
+
+.home-label {
+    color: #d8b4fe;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.home-content h1 {
+    font-size: clamp(48px, 9vw, 90px);
+    line-height: 1.05;
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #e9d5ff,
+            #c084fc,
+            #ffffff
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: titleGlow 4s infinite alternate;
+}
+
+@keyframes titleGlow {
+
+    from {
+        filter: drop-shadow(
+            0 0 10px
+            rgba(192, 132, 252, 0.1)
+        );
+    }
+
+    to {
+        filter: drop-shadow(
+            0 0 30px
+            rgba(192, 132, 252, 0.4)
+        );
+    }
+}
+
+.home-content p {
+    max-width: 620px;
+    margin: auto;
+    color: #ddd0eb;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.home-heart {
+    font-size: 60px;
+    margin-bottom: 25px;
+
+    animation:
+        heartbeat 1.7s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+/* =========================================================
+   PAGE 2 — QUESTIONS
+========================================================= */
+
+#questionsPage {
+    background:
+        linear-gradient(
+            135deg,
+            #0d0618,
+            #211036,
+            #10071c
+        );
+
+    padding: 70px 20px;
+}
+
+.question-card {
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+.question-progress {
+    color: #c084fc;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.question-card h2 {
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.answer-box {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+
+    padding: 20px;
+
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border:
+        1px solid
+        rgba(216, 180, 254, 0.25);
+
+    border-radius: 20px;
+
+    outline: none;
+
+    margin-bottom: 20px;
+}
+
+.answer-box:focus {
+    border-color: #a855f7;
+
+    box-shadow:
+        0 0 25px
+        rgba(168, 85, 247, 0.2);
+}
+
+.answer-box::placeholder {
+    color: rgba(255,255,255,0.45);
+}
+
+.question-response {
+    min-height: 35px;
+    color: #d8b4fe;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   PAGE 3 — THINGS I'VE NOTICED
+========================================================= */
+
+#noticedPage {
+    background:
+        linear-gradient(
+            180deg,
+            #0d0618,
+            #1a0c2b,
+            #0b0513
+        );
+
+    padding: 100px 20px;
+}
+
+.noticed-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.noticed-header h2 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+.noticed-header p {
+    color: #cfc1dc;
+    font-size: 17px;
+}
+
+.noticed-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.notice-card {
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    animation:
+        noticeAppear 1s forwards;
+}
+
+.notice-card:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.notice-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.notice-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.notice-card h3 {
+    color: #e9d5ff;
+    margin-bottom: 15px;
+}
+
+.notice-card p {
+    color: #cfc1dc;
+    line-height: 1.7;
+}
+
+@keyframes noticeAppear {
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   LETTER INTRO
+========================================================= */
+
+#letterIntroPage {
+    background:
+        radial-gradient(
+            circle at center,
+            #2e1450,
+            #0b0512 70%
+        );
+}
+
+.letter-intro-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.letter-intro-content h2 {
+    font-size: clamp(42px, 8vw, 75px);
+    margin-bottom: 20px;
+}
+
+.letter-intro-content p {
+    color: #d8cce3;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* =========================================================
+   ENVELOPE
+========================================================= */
+
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    margin: 40px auto;
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d28d9,
+            #9333ea
+        );
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(126, 34, 206, 0.4);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        140px solid transparent;
+
+    border-right:
+        140px solid transparent;
+
+    border-top:
+        100px solid #a855f7;
+
+    transform-origin: top;
+
+    transition:
+        transform 1s ease;
+
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 5;
+
+    top: 65px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 45px;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+.envelope-wrapper.open
+.envelope-flap {
+
+    transform:
+        rotateX(180deg);
+}
+
+.envelope-wrapper.open
+.envelope-heart {
+
+    opacity: 0;
+}
+
+/* =========================================================
+   LETTER PAGE
+========================================================= */
+
+#letterPage {
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(168, 85, 247, 0.25),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            180deg,
+            #0b0513,
+            #1b0b2d,
+            #08040e
+        );
+
+    padding:
+        100px 20px;
+}
+
+.letter-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            #e9d5ff 1px,
+            transparent 1px
+        );
+
+    background-size: 130px 130px;
+
+    opacity: 0.3;
+}
+
+.letter-container {
+    width: min(92%, 850px);
+    margin: auto;
+    position: relative;
+    z-index: 5;
+}
+
+.letter-paper {
+    padding: 55px;
+    border-radius: 30px;
+
+    background:
+        rgba(37, 18, 58, 0.65);
+
+    border:
+        1px solid
+        rgba(216, 180, 254, 0.25);
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.5),
+
+        0 0 80px
+        rgba(168,85,247,0.1);
+
+    animation:
+        letterAppear 1.5s ease;
+}
+
+@keyframes letterAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(40px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.letter-paper h2 {
+    color: #e9d5ff;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.letter-paper p {
+    color: #eee6f5;
+    font-size: 18px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.signature {
+    text-align: right;
+    color: #d8b4fe;
+    font-size: 25px;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+/* =========================================================
+   FINAL PAGE
+========================================================= */
+
+#finalPage {
+    background:
+        radial-gradient(
+            circle at center,
+            #321257,
+            #0a0411 70%
+        );
+}
+
+.final-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.final-heart {
+    width: 130px;
+    height: 130px;
+
+    margin:
+        0 auto 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 65px;
+
+    background:
+        radial-gradient(
+            circle,
+            #c084fc,
+            #7e22ce
+        );
+
+    box-shadow:
+        0 0 30px
+        rgba(192,132,252,0.7),
+
+        0 0 100px
+        rgba(126,34,206,0.6);
+
+    animation:
+        finalHeartPulse 2s infinite;
+}
+
+@keyframes finalHeartPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            0 0 30px
+            rgba(192,132,252,0.7),
+
+            0 0 100px
+            rgba(126,34,206,0.5);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow:
+            0 0 50px
+            rgba(192,132,252,1),
+
+            0 0 150px
+            rgba(126,34,206,0.8);
+    }
+}
+
+.final-content h2 {
+    font-size:
+        clamp(35px, 7vw, 65px);
+
+    margin-bottom: 20px;
+
+    color: #f3e8ff;
+}
+
+.final-content p {
+    color: #d8cce3;
+    font-size: 18px;
+    margin-bottom: 45px;
+}
+
+.final-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.final-btn {
+    opacity: 0;
+    transform: translateY(20px);
+
+    animation:
+        buttonAppear 1s forwards;
+}
+
+.final-btn:nth-child(1) {
+    animation-delay: 1s;
+}
+
+.final-btn:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.final-btn:nth-child(3) {
+    animation-delay: 2s;
+}
+
+@keyframes buttonAppear {
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   HIDDEN FINAL MESSAGE
+========================================================= */
+
+.hidden-message {
+    max-width: 550px;
+    margin: 40px auto 0;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(168,85,247,0.12);
+
+    border:
+        1px solid
+        rgba(216,180,254,0.2);
+
+    color: #e9d5ff;
+
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition:
+        all 0.8s ease;
+}
+
+.hidden-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================================
+   HEART BURST
+========================================================= */
+
+.heart-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.burst-heart {
+    position: absolute;
+    font-size: 25px;
+
+    animation:
+        burst 1.8s ease-out forwards;
+}
+
+@keyframes burst {
+
+    0% {
+        opacity: 1;
+        transform:
+            translate(0,0)
+            scale(0);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--moveX),
+                var(--moveY)
+            )
+            rotate(360deg)
+            scale(1.5);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .question-card {
+        padding: 30px 20px;
+    }
+
+    .letter-paper {
+        padding: 30px 22px;
+    }
+
+    .letter-paper p {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .noticed-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .final-buttons button {
+        width: 90%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     PAGE 1 — WELCOME
+========================================================= -->
+
+<section
+    id="homePage"
+    class="page center"
+>
+
+    <div class="purple-background">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="orb three"></div>
+
+        <div class="stars"></div>
+
+        <div class="floating-hearts">
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="home-content">
+
+            <div class="home-heart">
+                💜
+            </div>
+
+            <div class="home-label">
+                A little surprise for you
+            </div>
+
+            <h1>
+                To My Girl
+            </h1>
+
+            <p>
+                We haven't known each other for very long,
+                but somehow, in this short time,
+                you've already become someone I look forward
+                to talking to and someone who can make
+                an ordinary day feel a little brighter.
+            </p>
+
+            <button
+                class="primary-btn"
+                onclick="startJourney()"
+            >
+                Start Something Special ✨
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 2 — QUESTIONS
+========================================================= -->
+
+<section
+    id="questionsPage"
+    class="page hidden"
+>
+
+    <div class="purple-background">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="stars"></div>
+
+        <div class="floating-hearts">
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+        </div>
+
+    </div>
+
+
+    <div class="center">
+
+        <div class="container">
+
+            <div
+                class="question-card glass"
+            >
+
+                <div
+                    class="question-progress"
+                    id="questionProgress"
+                >
+                    QUESTION 1 OF 4
+                </div>
+
+
+                <h2
+                    id="questionText"
+                >
+                    What was your first impression
+                    of me when we started talking?
+                </h2>
+
+
+                <textarea
+                    id="answerInput"
+                    class="answer-box"
+                    placeholder="Tell me honestly... I promise I won't judge 💜"
+                ></textarea>
+
+
+                <div
+                    id="questionResponse"
+                    class="question-response"
+                ></div>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="nextQuestion()"
+                >
+                    Continue 💜
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 3 — THINGS I'VE NOTICED
+========================================================= -->
+
+<section
+    id="noticedPage"
+    class="page hidden"
+>
+
+    <div class="purple-background">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="stars"></div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="noticed-header">
+
+            <div class="home-label">
+                Something I've noticed
+            </div>
+
+            <h2>
+                Things I've Already Noticed About You 💜
+            </h2>
+
+            <p>
+                We may still be getting to know each other,
+                but there are already little things
+                I've come to appreciate about you.
+            </p>
+
+        </div>
+
+
+        <div class="noticed-grid">
+
+
+            <div class="notice-card glass">
+
+                <div class="notice-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    Your Energy
+                </h3>
+
+                <p>
+                    There's something about the way you
+                    carry yourself that makes talking to you
+                    feel easy and natural.
+                </p>
+
+            </div>
+
+
+            <div class="notice-card glass">
+
+                <div class="notice-icon">
+                    💜
+                </div>
+
+                <h3>
+                    Your Heart
+                </h3>
+
+                <p>
+                    Even in the little things,
+                    there's a warmth about you
+                    that I genuinely appreciate.
+                </p>
+
+            </div>
+
+
+            <div class="notice-card glass">
+
+                <div class="notice-icon">
+                    😊
+                </div>
+
+                <h3>
+                    Your Smile
+                </h3>
+
+                <p>
+                    I may not have seen it as many times
+                    as I'd like yet, but somehow I already
+                    find myself wanting to be one of the
+                    reasons behind it.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div
+            style="
+                text-align:center;
+                margin-top:50px;
+            "
+        >
+
+            <button
+                class="primary-btn"
+                onclick="showLetterIntro()"
+            >
+                There's One More Thing... 💌
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 4 — LETTER INTRO / ENVELOPE
+========================================================= -->
+
+<section
+    id="letterIntroPage"
+    class="page hidden center"
+>
+
+    <div class="purple-background">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="stars"></div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="letter-intro-content">
+
+            <div class="home-label">
+                One last thing...
+            </div>
+
+            <h2>
+                There's Something
+                I've Wanted To Tell You
+            </h2>
+
+            <p>
+                I couldn't finish this little surprise
+                without leaving you a few words from my heart.
+            </p>
+
+
+            <div
+                class="envelope-wrapper"
+                id="envelope"
+                onclick="openEnvelope()"
+            >
+
+                <div class="envelope"></div>
+
+                <div
+                    class="envelope-flap"
+                ></div>
+
+                <div
+                    class="envelope-heart"
+                >
+                    💜
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="openEnvelope()"
+            >
+                Open My Letter 💌
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 5 — LETTER
+========================================================= -->
+
+<section
+    id="letterPage"
+    class="page hidden"
+>
+
+    <div class="letter-stars"></div>
+
+    <div class="floating-hearts">
+
+        <span>💜</span>
+        <span>💜</span>
+        <span>💜</span>
+        <span>💜</span>
+        <span>💜</span>
+        <span>💜</span>
+
+    </div>
+
+
+    <div class="letter-container">
+
+
+        <div
+            class="letter-paper"
+            id="letterPaper"
+        >
+
+            <h2>
+                To My Girl 💜
+            </h2>
+
+
+            <p>
+                If you're reading this, then you've reached
+                the last part of this little surprise I made
+                just for you.
+            </p>
+
+
+            <p>
+                I wanted to create something different for you.
+                Something that wasn't just another message
+                that disappears into a conversation,
+                but something you could come back to
+                whenever you wanted.
+            </p>
+
+
+            <p>
+                It's funny how someone can quietly become
+                such a beautiful part of your day.
+                Before you even notice it happening,
+                you find yourself looking forward to their
+                messages, smiling when their name appears,
+                and wondering how their day is going.
+            </p>
+
+
+            <p>
+                And honestly, that's what it's been like for me.
+                In this short time, you've already become
+                someone who matters to me.
+            </p>
+
+
+            <p>
+                I love the way our conversations can be
+                completely silly one moment and somehow
+                meaningful the next.
+                I love the little moments that make me smile
+                without you even knowing you've done it.
+            </p>
+
+
+            <p>
+                I'm not writing this to rush anything.
+                I don't want to skip the beautiful part
+                where two people slowly get to know each other.
+                I just want to enjoy this beginning,
+                one conversation, one laugh,
+                and one little moment at a time.
+            </p>
+
+
+            <p>
+                If one day we look back at these early days,
+                I hope we smile when we remember them.
+                I hope we remember how everything started,
+                how we slowly became more comfortable with
+                each other, and how something that once felt
+                new gradually became something special.
+            </p>
+
+
+            <p>
+                Thank you for your time.
+                Thank you for your kindness.
+                Thank you for being yourself.
+                And thank you for giving me the chance
+                to get to know the person behind that beautiful
+                smile of yours.
+            </p>
+
+
+            <p>
+                I don't know exactly what the future holds,
+                but I know I'm happy that our paths crossed.
+                And whatever happens next,
+                I'm grateful for every conversation,
+                every laugh, and every moment that has brought
+                us to where we are now.
+            </p>
+
+
+            <p>
+                So, my girl, if this little surprise made you
+                smile even for a moment,
+                then it has already done exactly what
+                I hoped it would.
+            </p>
+
+
+            <p>
+                Here's to more conversations.
+                More laughter.
+                More beautiful surprises.
+                And maybe, someday,
+                more memories than we can count.
+            </p>
+
+
+            <div class="signature">
+
+                With a smile,<br><br>
+
+                Yours, always 💜
+
+            </div>
+
+        </div>
+
+
+        <div
+            style="
+                text-align:center;
+                margin-top:50px;
+            "
+        >
+
+            <button
+                class="primary-btn"
+                onclick="showFinalPage()"
+            >
+                There's One More Surprise ✨
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 6 — FINAL CINEMATIC SCENE
+========================================================= -->
+
+<section
+    id="finalPage"
+    class="page hidden center"
+>
+
+    <div class="purple-background">
+
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="orb three"></div>
+
+        <div class="stars"></div>
+
+        <div class="floating-hearts">
+
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+            <span>💜</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="final-content">
+
+
+            <div class="final-heart">
+                💜
+            </div>
+
+
+            <h2>
+                This Isn't The End.
+            </h2>
+
+
+            <p>
+                Maybe it's just the beginning
+                of something beautiful.
+            </p>
+
+
+            <div class="final-buttons">
+
+
+                <button
+                    class="secondary-btn final-btn"
+                    onclick="readLetterAgain()"
+                >
+                    Read My Letter Again 💌
+                </button>
+
+
+                <button
+                    class="secondary-btn final-btn"
+                    onclick="replayJourney()"
+                >
+                    Replay The Journey ✨
+                </button>
+
+
+                <button
+                    class="primary-btn final-btn"
+                    onclick="showHiddenMessage()"
+                >
+                    Keep This Memory With You 💜
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="hiddenMessage"
+                class="hidden-message"
+            >
+
+                You've already given me
+                enough reasons to smile.
+
+                <br><br>
+
+                Thank you for being you. 💜
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HEART BURST CONTAINER
+========================================================= -->
+
+<div
+    id="heartBurst"
+    class="heart-burst"
+></div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+const questions = [
+
+    "What was your first impression of me when we started talking?",
+
+    "What's one thing about our conversations that you enjoy the most?",
+
+    "If we finally met in person, what's the first thing you'd want us to do together?",
+
+    "What's something you'd like us to explore or learn about each other as we keep getting to know one another?"
+
+];
+
+
+const responses = [
+
+    "I was hoping you'd say something like that. 💜",
+
+    "That's one of the things I love about talking to you too. ✨",
+
+    "I hope we get to make that moment real someday. 💜",
+
+    "I think that's a beautiful thing to look forward to. 💜"
+
+];
+
+
+let currentQuestion = 0;
+
+
+/* =========================================================
+   START JOURNEY
+========================================================= */
+
+function startJourney() {
+
+    document
+        .getElementById("homePage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("questionsPage")
+        .classList.remove("hidden");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    createHeartBurst();
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion() {
+
+    const input =
+        document.getElementById("answerInput");
+
+
+    const response =
+        document.getElementById("questionResponse");
+
+
+    if (
+        input.value.trim() === ""
+    ) {
+
+        response.textContent =
+            "Don't leave me hanging... tell me what you really think. 💜";
+
+        input.focus();
+
+        return;
+
+    }
+
+
+    createHeartBurst();
+
+
+    response.textContent =
+        responses[currentQuestion];
+
+
+    setTimeout(() => {
+
+
+        currentQuestion++;
+
+
+        if (
+            currentQuestion >= questions.length
+        ) {
+
+            showNoticedPage();
+
+            return;
+
+        }
+
+
+        document
+            .getElementById("questionText")
+            .textContent =
+            questions[currentQuestion];
+
+
+        document
+            .getElementById("questionProgress")
+            .textContent =
+            `QUESTION ${currentQuestion + 1} OF ${questions.length}`;
+
+
+        input.value = "";
+
+        response.textContent = "";
+
+
+    }, 1500);
+
+}
+
+
+/* =========================================================
+   SHOW NOTICED PAGE
+========================================================= */
+
+function showNoticedPage() {
+
+    document
+        .getElementById("questionsPage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("noticedPage")
+        .classList.remove("hidden");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    createHeartBurst();
+
+}
+
+
+/* =========================================================
+   SHOW LETTER INTRO
+========================================================= */
+
+function showLetterIntro() {
+
+    document
+        .getElementById("noticedPage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("letterIntroPage")
+        .classList.remove("hidden");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   OPEN ENVELOPE
+========================================================= */
+
+function openEnvelope() {
+
+    const envelope =
+        document.getElementById("envelope");
+
+
+    if (
+        envelope.classList.contains("open")
+    ) {
+
+        return;
+
+    }
+
+
+    envelope.classList.add("open");
+
+
+    createHeartBurst();
+
+
+    setTimeout(() => {
+
+        document
+            .getElementById("letterIntroPage")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("letterPage")
+            .classList.remove("hidden");
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+
+    }, 1300);
+
+}
+
+
+/* =========================================================
+   SHOW FINAL PAGE
+========================================================= */
+
+function showFinalPage() {
+
+    document
+        .getElementById("letterPage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("finalPage")
+        .classList.remove("hidden");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    createHeartBurst();
+
+}
+
+
+/* =========================================================
+   READ LETTER AGAIN
+========================================================= */
+
+function readLetterAgain() {
+
+    document
+        .getElementById("finalPage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("letterPage")
+        .classList.remove("hidden");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   REPLAY JOURNEY
+========================================================= */
+
+function replayJourney() {
+
+    currentQuestion = 0;
+
+
+    document
+        .getElementById("finalPage")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("homePage")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("questionText")
+        .textContent =
+        questions[0];
+
+
+    document
+        .getElementById("questionProgress")
+        .textContent =
+        "QUESTION 1 OF 4";
+
+
+    document
+        .getElementById("answerInput")
+        .value = "";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   HIDDEN MESSAGE
+========================================================= */
+
+function showHiddenMessage() {
+
+    const message =
+        document.getElementById("hiddenMessage");
+
+
+    message.classList.add("show");
+
+
+    createHeartBurst();
+
+}
+
+
+/* =========================================================
+   HEART BURST
+========================================================= */
+
+function createHeartBurst() {
+
+    const container =
+        document.getElementById("heartBurst");
+
+
+    const hearts = [
+        "💜",
+        "💜",
+        "💜",
+        "✨",
+        "💜"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 25;
+        i++
+    ) {
+
+
+        const heart =
+            document.createElement("span");
+
+
+        heart.className =
+            "burst-heart";
+
+
+        heart.textContent =
+            hearts[
+                Math.floor(
+                    Math.random() *
+                    hearts.length
+                )
+            ];
+
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+
+        heart.style.top =
+            Math.random() * 100 + "%";
+
+
+        heart.style.setProperty(
+            "--moveX",
+            (
+                Math.random() * 500 -
+                250
+            ) + "px"
+        );
+
+
+        heart.style.setProperty(
+            "--moveY",
+            (
+                Math.random() * 500 -
+                250
+            ) + "px"
+        );
+
+
+        container.appendChild(heart);
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 1800);
+
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>
